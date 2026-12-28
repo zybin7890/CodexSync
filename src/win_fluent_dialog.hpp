@@ -49,6 +49,15 @@ inline void applyWin11Titlebar ( WId wid, bool dark )
     {
         DwmSetWindowAttribute ( hwnd, 19, &value, sizeof ( value ) );
     }
+    const DWORD corner = 2 /* DWMWCP_ROUND */;
+    DwmSetWindowAttribute ( hwnd, 33 /* DWMWA_WINDOW_CORNER_PREFERENCE */, &corner, sizeof ( corner ) );
+    // COLORREF uses 0x00BBGGRR byte order.
+    const COLORREF borderColor  = dark ? 0x004B372EU : 0x00E1D5CBU; // #2E374B / #CBD5E1
+    const COLORREF captionColor = dark ? 0x002E211CU : 0x00FCFAF8U; // #1C212E / #F8FAFC
+    const COLORREF textColor    = dark ? 0x00F9F5F1U : 0x002A170FU; // #F1F5F9 / #0F172A
+    DwmSetWindowAttribute ( hwnd, 34 /* DWMWA_BORDER_COLOR */, &borderColor, sizeof ( borderColor ) );
+    DwmSetWindowAttribute ( hwnd, 35 /* DWMWA_CAPTION_COLOR */, &captionColor, sizeof ( captionColor ) );
+    DwmSetWindowAttribute ( hwnd, 36 /* DWMWA_TEXT_COLOR */, &textColor, sizeof ( textColor ) );
 #else
     Q_UNUSED ( wid );
     Q_UNUSED ( dark );
@@ -92,12 +101,27 @@ inline QString fluentPopupStyleSheet ( bool dark )
             "QDialog QPushButton:default:hover, QMessageBox QPushButton:default:hover {"
             "  background-color: #3B82F6;"
             "}"
-            "QDialog QLineEdit, QDialog QPlainTextEdit, QDialog QSpinBox {"
+            "QDialog QPushButton:disabled, QMessageBox QPushButton:disabled {"
+            "  background-color: #1F2633;"
+            "  color: #64748B;"
+            "  border-color: #2B3445;"
+            "}"
+            "QDialog QLineEdit, QDialog QTextEdit, QDialog QPlainTextEdit, QDialog QSpinBox, QDialog QComboBox {"
             "  background-color: #121722;"
             "  color: #F1F5F9;"
             "  border: 1px solid #334155;"
             "  border-radius: 6px;"
             "  padding: 5px 8px;"
+            "}"
+            "QDialog QComboBox QAbstractItemView {"
+            "  background-color: #1C212E;"
+            "  color: #F1F5F9;"
+            "  selection-background-color: #2563EB;"
+            "  border: 1px solid #3B475E;"
+            "}"
+            "QDialog QCheckBox, QMessageBox QCheckBox {"
+            "  color: #E2E8F0;"
+            "  spacing: 6px;"
             "}"
         );
     }
@@ -134,12 +158,28 @@ inline QString fluentPopupStyleSheet ( bool dark )
         "QDialog QPushButton:default:hover, QMessageBox QPushButton:default:hover {"
         "  background-color: #1D4ED8;"
         "}"
-        "QDialog QLineEdit, QDialog QPlainTextEdit, QDialog QSpinBox {"
+        "QDialog QPushButton:disabled, QMessageBox QPushButton:disabled {"
+        "  background-color: #F1F5F9;"
+        "  color: #94A3B8;"
+        "  border-color: #E2E8F0;"
+        "}"
+        "QDialog QLineEdit, QDialog QTextEdit, QDialog QPlainTextEdit, QDialog QSpinBox, QDialog QComboBox {"
         "  background-color: #FFFFFF;"
         "  color: #0F172A;"
         "  border: 1px solid #CBD5E1;"
         "  border-radius: 6px;"
         "  padding: 5px 8px;"
+        "}"
+        "QDialog QComboBox QAbstractItemView {"
+        "  background-color: #FFFFFF;"
+        "  color: #0F172A;"
+        "  selection-background-color: #2563EB;"
+        "  selection-color: #FFFFFF;"
+        "  border: 1px solid #CBD5E1;"
+        "}"
+        "QDialog QCheckBox, QMessageBox QCheckBox {"
+        "  color: #1E293B;"
+        "  spacing: 6px;"
         "}"
     );
 }
