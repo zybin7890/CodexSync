@@ -1,10 +1,8 @@
 #pragma once
 
 #include <QApplication>
-#include <QDialog>
 #include <QEvent>
 #include <QGuiApplication>
-#include <QMessageBox>
 #include <QObject>
 #include <QPalette>
 #include <QStyleHints>
@@ -184,17 +182,13 @@ public:
         const bool dark = effectiveDarkMode ( themeModeValue );
         if ( auto* app = qobject_cast<QApplication*> ( QCoreApplication::instance () ) )
         {
+            // Keep the rules on the application so open dialogs inherit theme changes.
             app->setStyleSheet ( fluentPopupStyleSheet ( dark ) );
         }
         for ( QWindow* win : QGuiApplication::topLevelWindows () )
         {
-            if ( win && win->winId () )
+            if ( win && win->handle () )
                 applyWin11Titlebar ( win->winId (), dark );
-        }
-        for ( QWidget* w : QApplication::topLevelWidgets () )
-        {
-            if ( w && w->isWindow () && ( qobject_cast<QDialog*> ( w ) || w->isVisible () ) )
-                applyWin11Titlebar ( w->winId (), dark );
         }
     }
 
@@ -208,16 +202,13 @@ protected:
             const bool dark = effectiveDarkMode ( themeModeValue );
             if ( auto* w = qobject_cast<QWidget*> ( watched ) )
             {
+                // WinIdChange also fires during teardown. winId() would recreate the window.
                 if ( w->isWindow () )
-                {
-                    if ( qobject_cast<QDialog*> ( w ) )
-                        w->setStyleSheet ( fluentPopupStyleSheet ( dark ) );
-                    applyWin11Titlebar ( w->winId (), dark );
-                }
+                    applyWin11Titlebar ( w->internalWinId (), dark );
             }
             else if ( auto* win = qobject_cast<QWindow*> ( watched ) )
             {
-                if ( win->isTopLevel () )
+                if ( win->isTopLevel () && win->handle () )
                     applyWin11Titlebar ( win->winId (), dark );
             }
         }
