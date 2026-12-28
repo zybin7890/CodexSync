@@ -63,6 +63,7 @@ if(CXS_GUI)
     set_source_files_properties("${CMAKE_CURRENT_BINARY_DIR}/icon.rc" PROPERTIES
       OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/ui/codexsync.ico")
     target_sources(CodexSync PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/icon.rc")
+    target_link_libraries(CodexSync PRIVATE dwmapi)
   endif()
   set_target_properties(CodexSync PROPERTIES AUTOMOC ON)
   target_link_libraries(CodexSync PRIVATE codex_sync Qt6::Widgets Qt6::Quick Qt6::QuickControls2 Qt6::Concurrent Qt6::Network Qt6::Svg)
