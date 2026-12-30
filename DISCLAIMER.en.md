@@ -1,12 +1,12 @@
 # Risks and disclaimer
 
-Notice version: 2026-10-08
+Notice version: 2026-12-30
 
-CodexSync is an independently maintained open-source tool. It is not an official product of OpenAI, Google or any other cloud provider, and does not imply their endorsement or warranty.
+CodexSync is an independently maintained source-available tool. It is not an official product of OpenAI, Google or any other cloud provider, and does not imply their endorsement or warranty.
 
 ## Software provided as is
 
-This is a development preview. To the extent permitted by applicable law, the software is provided as is, without a promise that it is error-free, continuously available, suitable for a particular purpose or absolutely secure. Unless required by applicable law or agreed in writing, developers and contributors are not liable for data loss, disclosure, service interruption or other loss arising from using or being unable to use this software. The specific warranty and liability provisions are governed by sections 15, 16 and 17 of AGPL-3.0-only and applicable law.
+This is a development preview. To the extent permitted by applicable law, the software is provided as is, without a promise that it is error-free, continuously available, suitable for a particular purpose or absolutely secure. Unless required by applicable law or agreed in writing, developers and contributors are not liable for data loss, disclosure, service interruption or other loss arising from using or being unable to use this software. The specific warranty and liability provisions are governed by section 5 of the custom license (LicenseRef-AGPL-3.0-or-later-NC-NoRust-MITNC-1.0) and applicable law.
 
 ## Back up before syncing
 
@@ -24,6 +24,6 @@ Third-party terms, quotas, fees, account restrictions and availability are deter
 
 ## Rights reserved
 
-This notice describes risks. It adds no restrictions to the rights to use, modify or distribute granted by AGPL-3.0-only, and does not require waiving rights or liabilities that cannot be excluded by law. Its legal effect depends on applicable law; it is not legal advice.
+This notice describes risks. It adds no restrictions to the rights to use, modify or distribute granted by the project license, and does not require waiving rights or liabilities that cannot be excluded by law. Its legal effect depends on applicable law; it is not legal advice.
 
 Checking "I have read and understand these risks" only records that you have read this notice; it is not a waiver of statutory rights. You can view it again in application settings. In a terminal use `codex-sync disclaimer --lang en`; HTTP/C API clients can request `{"op":"disclaimer","language":"en"}`.

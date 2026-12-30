@@ -67,8 +67,8 @@ int main ( int argc, char** argv )
     {
         const auto notice = cxs::execute ( { { "op", "disclaimer" } } );
         check (
-            notice.at ( "version" ) == "2026-10-08"
-                && notice.at ( "text" ).get<std::string> ().find ( "AGPL-3.0-only" ) != std::string::npos,
+            notice.at ( "version" ) == "2026-12-30"
+                && notice.at ( "text" ).get<std::string> ().find ( "LicenseRef-AGPL-3.0-or-later-NC-NoRust-MITNC-1.0" ) != std::string::npos,
             "disclaimer API must work without a data configuration"
         );
         const auto base =

@@ -6,7 +6,7 @@ Codex 本地数据的加密备份与同步工具，使用 C23 / C++23、Qt 6，�
 
 **开发预览，尚非生产版本。** Windows 已验证真实 Google 隐藏库的加密备份、历史查询及空缓存抽样恢复；原样和部分加密模式通过隔离仓库与模拟 Drive 服务验证。Debian 真实 Google 账号授权、真实 WebDAV 服务端互操作及完整跨设备迁移尚未验收。请先使用测试数据验证恢复，不要直接覆盖唯一的数据副本。
 
-**使用前请阅读 [使用风险与免责声明](DISCLAIMER.md)。** GUI 首次使用需明确勾选已阅读，声明版本更新后会再次提示；GUI 未确认前不会启动授权、同步、恢复或 API。阅读记录只保存在本机，不上传。应用设置可随时重新查看；终端运行 `codex-sync disclaimer`，HTTP/C API 可请求 `{"op":"disclaimer"}`，不增加交互提示以免破坏自动化。此提示不限制开源许可证权利，也不要求放弃法定权利。
+**使用前请阅读 [使用风险与免责声明](DISCLAIMER.md)。** GUI 首次使用需明确勾选已阅读，声明版本更新后会再次提示；GUI 未确认前不会启动授权、同步、恢复或 API。阅读记录只保存在本机，不上传。应用设置可随时重新查看；终端运行 `codex-sync disclaimer`，HTTP/C API 可请求 `{"op":"disclaimer"}`，不增加交互提示以免破坏自动化。此提示不限制项目许可授予的权利，也不要求放弃法定权利。
 
 ## 下载与运行
 
@@ -159,4 +159,8 @@ codex-sync history --config /absolute/path/sync.json
 
 ## 许可证
 
-本项目原创代码与原创应用图标采用 **GNU Affero General Public License v3.0 only**，SPDX：`AGPL-3.0-only`，见 [LICENSE](LICENSE)。第三方文件保留各自许可证与版权，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+自有部分适用[自定义许可](LICENSE)，以 **AGPL-3.0-or-later** 为基础。**禁止商用，禁止用 Rust 改写或移植全部或部分内容。** 分发修改版须保留相同条款，分发二进制须按许可提供对应源码。通过网络提供修改版时，须向远程用户提供免费的对应源码下载。
+
+Claude 相关限制参照 [MITNC-1.0 第 2 节](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE#L23-L79)。Anthropic、其关联方及为其利益运行的 Claude 等系统不获授权。独立用户在遵守其余条款、用途与 Anthropic 无关时可自选工具。Anthropic 不因此获得留存、训练或评测权。
+
+本许可覆盖原创代码与原创应用图标。其他图标和依赖见 [第三方声明](THIRD_PARTY_NOTICES.md)。第三方内容沿用各自许可。此前版本已经授予的权利不变。

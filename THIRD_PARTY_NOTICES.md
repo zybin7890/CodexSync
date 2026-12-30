@@ -1,6 +1,6 @@
 # Third-party notices
 
-The AGPL-3.0-only license applies to original CodexSync work, not to a relicensing of the following upstream files. Their original notices must be retained.
+The [custom license](LICENSE) covers original CodexSync work. The following upstream files retain their original licenses and notices.
 
 ## Included source and assets
 
